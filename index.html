@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a16" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101a16'/%3E%3Ctext x='50%25' y='58%25' font-size='46' text-anchor='middle' fill='%23d4dfaa'%3EM%3C/text%3E%3C/svg%3E" />
+  <title>MARSHBOUND — Swamp Survival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="world" aria-label="Swamp survival game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Marshbound home"><span class="brand-mark">M</span><span>MARSH<span class="brand-light">BOUND</span><small>EVERGLADES · FLORIDA</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="weatherLabel">CYPRESS BACKWATER</span><span class="top-divider"></span><span id="timeLabel">06:42 AM</span></div>
+      <button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Toggle sound"><span id="soundIcon">♫</span></button>
+    </header>
+    <section class="hud" aria-label="Survival status">
+      <div class="hud-card identity-card"><div class="eyebrow">SPECIES · AMERICAN ALLIGATOR</div><div class="identity-name">GATOR <span id="ageText">JUVENILE</span></div><div class="identity-meta"><span class="mini-icon">⌁</span> <span id="positionText">26°08′ N &nbsp; 80°49′ W</span></div></div>
+      <div class="hud-card needs-card">
+        <div class="meter-row"><span><i class="meter-icon hunger-icon">◒</i> HUNGER</span><strong id="hungerValue">72%</strong></div><div class="meter-track"><div class="meter-fill hunger-fill" id="hungerFill"></div></div>
+        <div class="meter-row"><span><i class="meter-icon stamina-icon">ϟ</i> STAMINA</span><strong id="staminaValue">100%</strong></div><div class="meter-track"><div class="meter-fill stamina-fill" id="staminaFill"></div></div>
+        <div class="meter-row thirst-row"><span><i class="meter-icon thirst-icon">♢</i> VITALITY</span><strong id="healthValue">100%</strong></div><div class="meter-track"><div class="meter-fill vitality-fill" id="healthFill"></div></div>
+      </div>
+    </section>
+    <aside class="objective" id="objective"><div class="objective-icon">◎</div><div><div class="eyebrow">YOUR INSTINCT</div><p id="objectiveText">Hunt fish to keep your strength up.</p></div><button id="objectiveClose" aria-label="Dismiss tip">×</button></aside>
+    <div class="event-toast" id="eventToast"></div>
+    <div class="bottom-left"><div class="world-stat"><span class="stat-symbol">◉</span><span><small>DAY</small><b id="dayValue">01</b></span></div><div class="world-stat"><span class="stat-symbol footprint">〰</span><span><small>FISH EATEN</small><b id="fishValue">00</b></span></div><div class="world-stat"><span class="stat-symbol">⌖</span><span><small>DEPTH</small><b id="depthValue">SHALLOWS</b></span></div></div>
+    <div class="minimap-wrap"><div class="map-label">FIELD MAP <span>LIVE</span></div><canvas id="minimap" width="190" height="130"></canvas><div class="map-legend"><i></i> YOU <i class="fish-dot"></i> PREY</div></div>
+    <div class="controls-hint" id="controlsHint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="hint-caption">MOVE</span><span class="hint-gap"></span><span class="key key-space">SPACE</span><span class="hint-caption">LUNGE / BITE</span></div>
+    <div class="touch-controls" id="touchControls"><div class="touch-pad" id="touchPad"><span class="pad-arrow">⌃</span><span class="pad-arrow">‹</span><span class="pad-center"></span><span class="pad-arrow">›</span><span class="pad-arrow">⌄</span><div class="pad-thumb" id="padThumb"></div></div><button class="bite-button" id="biteButton"><span>⌁</span><small>BITE</small></button></div>
+    <div class="overlay" id="startOverlay"><div class="overlay-backdrop"></div><div class="intro-card"><div class="intro-kicker"><span class="live-dot"></span> A WILD SURVIVAL EXPERIENCE</div><div class="intro-title">RULE THE<br><span>BACKWATER.</span></div><p class="intro-copy">A quiet corner of the Everglades. One hungry gator. An entire world that doesn't know you're there.</p><div class="intro-details"><div><span class="detail-mark">◉</span><span>OPEN SWAMP<small>EXPLORE AT YOUR PACE</small></span></div><div><span class="detail-mark">⌁</span><span>WILD ENCOUNTERS<small>FISH · BIRDS · PEOPLE</small></span></div></div><button class="primary-button" id="playButton"><span>ENTER THE MARSH</span><b>→</b></button><div class="intro-foot">BEST EXPERIENCED WITH SOUND <span>·</span> USE HEADPHONES</div></div><div class="overlay-species">ALLIGATOR MISSISSIPPIENSIS <span>·</span> EST. 65 MILLION YEARS</div></div>
+    <div class="overlay pause-overlay hidden" id="pauseOverlay"><div class="pause-card"><div class="eyebrow">THE MARSH IS WAITING</div><div class="pause-title">TAKE A<br><span>BREATHER.</span></div><p>Find your way back to the water when you're ready.</p><button class="primary-button" id="resumeButton"><span>BACK TO THE MARSH</span><b>→</b></button><div class="pause-stats" id="pauseStats">DAY 01 &nbsp; · &nbsp; 0 FISH CAUGHT</div></div></div>
+    <div class="overlay end-overlay hidden" id="endOverlay"><div class="pause-card end-card"><div class="eyebrow">THE CIRCLE OF LIFE</div><div class="pause-title">THE MARSH<br><span>GOES ON.</span></div><p id="endMessage">Every great predator begins again.</p><div class="final-score" id="finalScore">00 <small>FISH CAUGHT</small></div><button class="primary-button" id="restartButton"><span>RETURN TO THE MARSH</span><b>→</b></button></div></div>
+    <div class="footnote">WILD FLORIDA <span>·</span> PROTECT THE EVERGLADES</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
